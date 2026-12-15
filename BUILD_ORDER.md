@@ -16,6 +16,7 @@ This is the order to build the project in, matching Tasks 1-14 in the specificat
 fraud-detection/
 ├── README.md                 # setup, data download, file descriptions
 ├── requirements.txt          # pinned versions
+├── docs/                     # specification PDF and this build order
 ├── .gitignore                # data/ and models/ are not committed
 ├── data/
 │   ├── raw/                  # the 5 Kaggle CSVs (not committed)
@@ -46,7 +47,7 @@ fraud-detection/
 
 ## Phase 0: Setup (Week 1)
 
-**Build:** git repository, virtual environment, pinned `requirements.txt` (pandas, numpy, scikit-learn, lightgbm, shap, pyarrow, pytest, matplotlib, fastapi, streamlit, mlflow), folder layout, `config.py` with a fixed random seed.
+**Build:** git repository, virtual environment, pinned `requirements.txt` (pandas, numpy, scikit-learn, lightgbm, shap, pyarrow, pytest, matplotlib, kaggle, fastapi[standard], streamlit, mlflow), folder layout, `config.py` with a fixed random seed.
 
 **Done when:** `pytest` runs (even with no tests), the first commit exists, and `data/` is in `.gitignore`.
 
@@ -56,7 +57,7 @@ fraud-detection/
 
 **Done when:**
 - `train_transaction` is 590,540 x 394 and `train_identity` is 144,233 x 41.
-- `test_transaction` is 506,691 x 393 and `test_identity` is 141,908 x 41.
+- `test_transaction` is 506,691 x 393 and `test_identity` is 141,907 x 41.
 - Training transactions use about 0.9 GB in memory, with no duplicate `TransactionID`.
 
 ## Phase 2: Clean the data, deterministic fixes only (Task 2)
