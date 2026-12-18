@@ -1,20 +1,30 @@
+# Data and models are never committed (anchored with / so src/data/ and src/models/ are not ignored) (Kaggle competition rules forbid redistributing the data)
+/data/
+/models/
+
+# Safety net: raw Kaggle files and archives wherever they end up
+train_transaction.csv
+train_identity.csv
+test_transaction.csv
+test_identity.csv
+sample_submission.csv
+ieee-fraud-detection*
+*.zip
+
 # Python
 __pycache__/
-*.pyc
-venv/
+*.py[cod]
 .venv/
+venv/
+.pytest_cache/
+*.egg-info/
 
-# Jupyter
+# Notebooks and experiment tracking
 .ipynb_checkpoints/
+mlruns/
 
-# Data files (if you don't want to upload datasets)
-*.csv
-
-# Environment variables and secrets
-.env
-
-# IDE
+# OS and editor
+.DS_Store
+Thumbs.db
+.idea/
 .vscode/
-
-# Large datasets
-*.zip

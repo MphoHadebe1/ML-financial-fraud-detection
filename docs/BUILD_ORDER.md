@@ -15,7 +15,9 @@ This is the order to build the project in, matching Tasks 1-14 in the specificat
 ```
 fraud-detection/
 ├── README.md                 # setup, data download, file descriptions
-├── requirements.txt          # pinned versions
+├── requirements.txt          # direct dependencies, pinned
+├── requirements-lock.txt     # full pip freeze
+├── pytest.ini
 ├── docs/                     # specification PDF and this build order
 ├── .gitignore                # data/ and models/ are not committed
 ├── data/
@@ -45,11 +47,15 @@ fraud-detection/
 └── Dockerfile
 ```
 
-## Phase 0: Setup (Week 1)
+## Phase 0: Setup (Week 1) - COMPLETE
 
-**Build:** git repository, virtual environment, pinned `requirements.txt` (pandas, numpy, scikit-learn, lightgbm, shap, pyarrow, pytest, matplotlib, kaggle, fastapi[standard], streamlit, mlflow), folder layout, `config.py` with a fixed random seed.
+**Build:** git repository, virtual environment, pinned `requirements.txt` (pandas, numpy, scikit-learn, lightgbm, shap, pyarrow, pytest, matplotlib, kaggle, fastapi[standard], streamlit, mlflow) plus a full `requirements-lock.txt`, folder layout with packages, `pytest.ini`, and `config.py` (paths, fixed seed, split fractions, LightGBM reproducibility parameters, expected raw file shapes, `ensure_dirs`, `set_global_seed`), with tests.
 
-**Done when:** `pytest` runs (even with no tests), the first commit exists, and `data/` is in `.gitignore`.
+**Done when:**
+- `pytest` passes (19 tests: config, git-ignore rules, pinned versions, parquet round trip, deterministic LightGBM).
+- The first commit exists, and `data/` and `models/` are in `.gitignore`.
+- `pip install -r requirements.txt` works in a fresh virtual environment and `pip check` reports no conflicts.
+- `python -m src.config` creates the data and model folders.
 
 ## Phase 1: Load the raw files (Task 1)
 
